@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.registries.ForgeRegistries;
-import yorke.burlapsack.common.BurlapSack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +30,7 @@ public class ItemBurlapSack extends Item {
     private static final List<EntityType<?>> blacklist = new ArrayList<>();
 
     public ItemBurlapSack() {
-        super(new Item.Properties().stacksTo(16).tab(BurlapSack.BURLAP_SACK_TAB));
+        super(new Item.Properties().stacksTo(16));
     }
 
     @Override
@@ -51,7 +50,7 @@ public class ItemBurlapSack extends Item {
                     stack.setTag(tag);
                     stack.setHoverName(makeNewName(stack, target));
                 }
-                target.setRemoved(RemovalReason.KILLED);
+                target.remove(RemovalReason.DISCARDED);
                 return InteractionResult.SUCCESS;
             } else return InteractionResult.PASS;
         } else return InteractionResult.PASS;
@@ -63,7 +62,7 @@ public class ItemBurlapSack extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (context.getPlayer().level.isClientSide) return InteractionResult.PASS;
+        if (context.getPlayer().level().isClientSide) return InteractionResult.PASS;
 
         int offsetX = context.getClickedFace().getStepX();
         int offsetY = context.getClickedFace().getStepY();
@@ -73,15 +72,15 @@ public class ItemBurlapSack extends Item {
 
         if (stack != null && stack.hasTag()) {
             CompoundTag tag = stack.getTag();
-            Optional<Entity> e = EntityType.create(tag, context.getPlayer().level);
+            Optional<Entity> e = EntityType.create(tag, context.getPlayer().level());
 
             if (e.isPresent()) {
                 AABB bb = e.get().getBoundingBox();
                 BlockPos pos = context.getClickedPos();
 
-                e.get().moveTo(pos.getX() + (bb.maxX - bb.minX) * 0.5 + offsetX, pos.getY() + offsetY, pos.getZ() + (bb.maxZ - bb.minZ) * 0.5 + offsetZ, context.getPlayer().level.random.nextFloat() * 360.0F, 0);
+                e.get().moveTo(pos.getX() + (bb.maxX - bb.minX) * 0.5 + offsetX, pos.getY() + offsetY, pos.getZ() + (bb.maxZ - bb.minZ) * 0.5 + offsetZ, context.getPlayer().level().random.nextFloat() * 360.0F, 0);
 
-                context.getPlayer().level.addFreshEntity(e.get());
+                context.getPlayer().level().addFreshEntity(e.get());
 
                 stack.setTag(null);
                 stack.resetHoverName();
@@ -99,7 +98,10 @@ public class ItemBurlapSack extends Item {
      * @param entity The name of the entity
      */
     public static void blacklistEntity(String entity) {
-        EntityType<?> entityClass = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(entity));
-        if (entityClass != null) blacklist.add(entityClass);
+        ResourceLocation entityId = ResourceLocation.tryParse(entity);
+        if (entityId != null) {
+            EntityType<?> entityClass = ForgeRegistries.ENTITY_TYPES.getValue(entityId);
+            if (entityClass != null) blacklist.add(entityClass);
+        }
     }
 }

@@ -14,7 +14,7 @@ public class ItemRegistry {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BurlapSack.MODID);
 
     public static final RegistryObject<Item> BURLAP_FABRIC = ITEMS
-            .register("burlap_fabric", () -> new Item(new Item.Properties().tab(BurlapSack.BURLAP_SACK_TAB)));
+            .register("burlap_fabric", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BURLAP_SACK = ITEMS.register("burlap_sack", ItemBurlapSack::new);
 
 }

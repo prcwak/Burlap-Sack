@@ -1,7 +1,5 @@
 package yorke.burlapsack.common;
 
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -10,6 +8,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import yorke.burlapsack.common.handler.ConfigHandler;
 import yorke.burlapsack.common.items.ItemBurlapSack;
+import yorke.burlapsack.common.registry.CreativeTabRegistry;
 import yorke.burlapsack.common.registry.ItemRegistry;
 
 import java.util.List;
@@ -18,17 +17,12 @@ import java.util.List;
 public class BurlapSack {
 
     public static final String MODID = "burlapsack";
-    public static final CreativeModeTab BURLAP_SACK_TAB = new CreativeModeTab(MODID) {
-        @Override
-        public ItemStack makeIcon() {
-            return new ItemStack(ItemRegistry.BURLAP_SACK.get());
-        }
-    };
 
     public BurlapSack() {
         IEventBus event = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ConfigHandler.CONFIG);
         ItemRegistry.ITEMS.register(event);
+        CreativeTabRegistry.CREATIVE_MODE_TABS.register(event);
         event.addListener(this::loadComplete);
     }
 
