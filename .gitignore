@@ -13,6 +13,9 @@ build
 .gradle
 build_old.gradle
 
+# local external dependency / build cache (GRADLE_USER_HOME, downloaded MDK refs)
+.bin/
+
 # Files from Forge MDK
 forge*changelog.txt
 

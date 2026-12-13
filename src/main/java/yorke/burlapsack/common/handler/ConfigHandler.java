@@ -1,17 +1,15 @@
 package yorke.burlapsack.common.handler;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Mod.EventBusSubscriber
 public class ConfigHandler {
 
-    public static ForgeConfigSpec CONFIG;
-    public static ForgeConfigSpec.ConfigValue<List<? extends String>> sackBlacklist;
-    private static final ForgeConfigSpec.Builder CONFIG_BUILDER = new ForgeConfigSpec.Builder();
+    public static ModConfigSpec CONFIG;
+    public static ModConfigSpec.ConfigValue<List<? extends String>> sackBlacklist;
+    private static final ModConfigSpec.Builder CONFIG_BUILDER = new ModConfigSpec.Builder();
 
     static {
         buildConfig();
